@@ -411,6 +411,36 @@
       # triggers a rollback, so apply new versions on the next boot instead.
       services.tailscaled.restartIfChanged = false;
 
+      # Prefer directly connected local routes (e.g. home LAN) over Tailscale
+      # subnet routes in table 52 (priority 5270) when accept-routes is enabled.
+      # Prefix length 0 (default route) is suppressed so Tailscale peers,
+      # remote subnet routes, and exit nodes still match table 52.
+      services.tailscale-prefer-local-lan = {
+        description = "Prefer directly connected local routes over Tailscale subnet routes";
+        after = [
+          "network-online.target"
+          "tailscaled.service"
+        ];
+        wants = [ "network-online.target" ];
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+        };
+        script = ''
+          for fam in -4 -6; do
+            if ! ${pkgs.iproute2}/bin/ip "$fam" rule show priority 5260 | ${pkgs.gnugrep}/bin/grep -q 'suppress_prefixlength 0'; then
+              ${pkgs.iproute2}/bin/ip "$fam" rule add pref 5260 lookup main suppress_prefixlength 0
+            fi
+          done
+        '';
+        preStop = ''
+          for fam in -4 -6; do
+            ${pkgs.iproute2}/bin/ip "$fam" rule delete pref 5260 lookup main suppress_prefixlength 0 2>/dev/null || true
+          done
+        '';
+      };
+
       user.services.udiskie = {
         description = "udiskie automounter";
         wantedBy = [ "graphical-session.target" ];
