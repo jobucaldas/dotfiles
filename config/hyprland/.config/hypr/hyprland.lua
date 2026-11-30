@@ -2,6 +2,7 @@
 -- Keybinds mirror config/mango and config/niri. Tags 1-9 map to workspaces 1-9.
 
 hl.monitor({ output = "DP-1",  mode = "2560x1080@60", position = "1536x0",  scale = 1 })
+hl.monitor({ output = "HDMI-A-1", mode = "2560x1080@60", position = "0x0", scale = 1 })
 hl.monitor({ output = "eDP-1", mode = "1920x1080@60", position = "0x300",   scale = 1.25 })
 
 hl.on("hyprland.start", function()
@@ -42,11 +43,14 @@ hl.config({
     },
 })
 
-hl.device({
-    name = "dell-kb216-wired-keyboard-consumer-control",
-    kb_layout = "br",
-    kb_variant = "",
-})
+-- External ABNT2 keyboards use the plain br layout
+for _, name in ipairs({
+    "dell-kb216-wired-keyboard",
+    "dell-kb216-wired-keyboard-system-control",
+    "dell-kb216-wired-keyboard-consumer-control",
+}) do
+    hl.device({ name = name, kb_layout = "br", kb_variant = "" })
+end
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
