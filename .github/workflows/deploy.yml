@@ -51,14 +51,18 @@ jobs:
         with:
           nix_path: nixpkgs=channel:nixos-unstable
           extra_nix_config: |
-            extra-substituters = https://cache.numtide.com https://nyx-cache.chaotic.cx/
-            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk=
+            extra-substituters = https://jobucaldas.cachix.org https://cache.numtide.com https://nyx-cache.chaotic.cx/
+            extra-trusted-public-keys = jobucaldas.cachix.org-1:4o9hp3maBYH6XQttsIg9KKHOGdvfa5YkUNQzbzXH3nU= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc= jovian.cachix.org-1:8Vq4Txku6VZIRhYrHYki3Ab9XHJRoWmdYqMqj4rB/Uc= devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw= jovian-nixos.cachix.org-1:mAWLjAxLNlfxAnozUjOqGj4AxQwCl7MXwOfu7msVlAo= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk=
 
       - name: Setup Cachix
         uses: cachix/cachix-action@v17
         with:
           name: jobucaldas
+          # cachix 1.15 writes a user nix.conf `substituters =` line, which
+          # drops extra-substituters from /etc/nix/nix.conf. The caches are
+          # already listed above.
           authToken: ${{ secrets.CACHIX_TOKEN }}
+          skipAddingSubstituter: true
 
       - name: Build and push
         working-directory: ./flake
@@ -67,6 +71,14 @@ jobs:
         run: |
           # A failed build must fail this step instead of being masked by the pipe.
           set -o pipefail
+          subs=$(nix config show substituters)
+          echo "substituters: $subs"
+          for need in cache.nixos.org jobucaldas.cachix.org cache.numtide.com nyx-cache.chaotic.cx; do
+            case "$subs" in
+              *"$need"*) ;;
+              *) echo "missing substituter: $need"; exit 1 ;;
+            esac
+          done
           attrs=()
           for host in $HOSTS; do
             attrs+=(".#nixosConfigurations.${host}.config.system.build.toplevel")
