@@ -125,24 +125,13 @@
           ];
         };
 
-        # Steam-machine like system
-        sauron = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-
-          specialArgs = {
-            inherit inputs;
-          };
-
-          modules = [
-            ./hosts/sauron/configuration.nix
-          ];
-        };
       };
 
       deploy = {
         user = "root";
         sshUser = "deploy";
-        remoteBuild = true;
+        # Build on the runner. A missing path must fail the deploy, not compile on the host.
+        remoteBuild = false;
         sshOpts = [
           "-o"
           "ConnectTimeout=20"
@@ -154,10 +143,6 @@
           encom = {
             hostname = "encom";
             profiles.system.path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.encom;
-          };
-          sauron = {
-            hostname = "sauron";
-            profiles.system.path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.sauron;
           };
         };
       };

@@ -9,10 +9,10 @@ on:
       host:
         description: Host to deploy
         type: choice
-        options: [all, encom, sauron]
-        default: all
+        options: [encom]
+        default: encom
 
-# Both hosts deploy independently
+# encom is the only host. sauron was removed.
 concurrency:
   group: deploy-nix-hosts-${{ github.ref }}
   cancel-in-progress: true
@@ -30,7 +30,7 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     env:
-      HOSTS: ${{ (github.event_name == 'push' || inputs.host == 'all') && 'encom sauron' || inputs.host }}
+      HOSTS: encom
     steps:
       - name: Free runner disk
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
@@ -92,22 +92,10 @@ jobs:
   encom:
     name: encom
     needs: [validate, build]
-    if: ${{ github.event_name == 'push' || inputs.host == 'all' || inputs.host == 'encom' }}
+    if: ${{ github.event_name == 'push' || inputs.host == 'encom' }}
     uses: ./.github/workflows/deploy-host.yml
     with:
       host: encom
-    secrets: inherit
-    permissions:
-      contents: read
-      id-token: write
-
-  sauron:
-    name: sauron
-    needs: [validate, build]
-    if: ${{ github.event_name == 'push' || inputs.host == 'all' || inputs.host == 'sauron' }}
-    uses: ./.github/workflows/deploy-host.yml
-    with:
-      host: sauron
     secrets: inherit
     permissions:
       contents: read

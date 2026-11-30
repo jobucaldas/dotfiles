@@ -51,7 +51,7 @@ jobs:
           mkdir -p ~/.ssh
 
           cat > ~/.ssh/config <<'EOF'
-          Host sauron encom *.tailbe71e1.ts.net
+          Host encom *.tailbe71e1.ts.net
             StrictHostKeyChecking accept-new
           EOF
 
@@ -137,7 +137,7 @@ jobs:
           mkdir -p ~/.ssh
 
           cat > ~/.ssh/config <<'EOF'
-          Host sauron encom *.tailbe71e1.ts.net
+          Host encom *.tailbe71e1.ts.net
             StrictHostKeyChecking accept-new
           EOF
 
