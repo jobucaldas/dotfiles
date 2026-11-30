@@ -1,0 +1,9 @@
+[Behavior]
+ShareInputState=All
+
+[Hotkey/TriggerKeys]
+0=Control+space
+
+[Hotkey/EnumerateGroupForwardKeys]
+
+[Hotkey/EnumerateGroupBackwardKeys]
