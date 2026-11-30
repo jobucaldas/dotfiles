@@ -17,14 +17,3 @@ jobs:
     permissions:
       contents: read
       security-events: write
-
-  sauron:
-    name: build sauron
-    needs: validate
-    uses: ./.github/workflows/build-host.yml
-    with:
-      host: sauron
-    secrets: inherit
-    permissions:
-      contents: read
-      security-events: write
