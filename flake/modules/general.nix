@@ -55,6 +55,26 @@
           deadlock-mod-manager = prev.deadlock-mod-manager.overrideAttrs (old: {
             preBuild = (old.preBuild or "") + "\nunset AWS_LC_SYS_USE_SYSTEM\n";
           });
+          # hadolint 2.15.1 does not configure on GHC 9.12: spdx wants
+          # Cabal-syntax <3.17 and language-docker wants time <1.14. Hydra
+          # has no build, so take the upstream static binary of the same version.
+          hadolint = prev.stdenvNoCC.mkDerivation {
+            pname = "hadolint";
+            version = "2.15.1";
+            src = prev.fetchurl {
+              url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64";
+              hash = "sha256-xxh9uU7u7KlWUZpq8XGtwxRTlBoed3lh9uaA9pfIxQc=";
+            };
+            dontUnpack = true;
+            installPhase = ''
+              runHook preInstall
+              install -Dm755 $src $out/bin/hadolint
+              runHook postInstall
+            '';
+            meta = prev.hadolint.meta // {
+              platforms = [ "x86_64-linux" ];
+            };
+          };
         })
       ];
 
