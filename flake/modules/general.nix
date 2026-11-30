@@ -84,14 +84,27 @@
 
     nix = {
       settings = {
+        # `substituters` replaces Nix's defaults, so cache.nixos.org has to be
+        # listed or a miss is compiled on the machine. nyx serves the CachyOS
+        # kernel. The extra keys are the upstream caches jobucaldas proxies.
         substituters = [
+          "https://cache.nixos.org/"
           "https://jobucaldas.cachix.org/"
           "https://cache.numtide.com"
+          "https://nyx-cache.chaotic.cx/"
         ];
 
         trusted-public-keys = [
+          "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
           "jobucaldas.cachix.org-1:4o9hp3maBYH6XQttsIg9KKHOGdvfa5YkUNQzbzXH3nU="
+          "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+          "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+          "jovian.cachix.org-1:8Vq4Txku6VZIRhYrHYki3Ab9XHJRoWmdYqMqj4rB/Uc="
+          "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
+          "jovian-nixos.cachix.org-1:mAWLjAxLNlfxAnozUjOqGj4AxQwCl7MXwOfu7msVlAo="
+          "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
           "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+          "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
         ];
 
         trusted-users = [
