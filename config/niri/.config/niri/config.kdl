@@ -188,6 +188,8 @@ overview {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 environment {
   XDG_CURRENT_DESKTOP "niri"
+  EDITOR "nvim"
+  TERMINAL "kitty"
 }
 hotkey-overlay {
     skip-at-startup

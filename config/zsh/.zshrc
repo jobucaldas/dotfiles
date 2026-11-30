@@ -1,12 +1,16 @@
-# NixOS supplies Oh My Zsh framework, stock plugins, and stock theme.
-export ZSH=/run/current-system/sw/share/oh-my-zsh
+# The system supplies Oh My Zsh framework, stock plugins, and stock theme
+# (NixOS profile, Arch packages, or ~/.oh-my-zsh).
+for dir in /run/current-system/sw/share/oh-my-zsh /usr/share/oh-my-zsh "$HOME/.oh-my-zsh"; do
+  [ -r "$dir/oh-my-zsh.sh" ] && export ZSH="$dir" && break
+done
+unset dir
 export ZSH_CUSTOM="$HOME/.oh-my-zsh/custom"
 export ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
 
 plugins=(git kitty kubectl opentofu ssh)
 ZSH_THEME=nanotech
 
-source "$ZSH/oh-my-zsh.sh"
+[ -r "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
 
 # History options should be set after Oh My Zsh sourcing.
 HISTSIZE="10000"
@@ -24,15 +28,24 @@ for opt in "${set_opts[@]}"; do
 done
 unset opt set_opts
 
-if [ -r /run/current-system/sw/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
-  source /run/current-system/sw/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-  ZSH_AUTOSUGGEST_STRATEGY=(history)
-fi
+for f in /run/current-system/sw/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh \
+  /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh; do
+  if [ -r "$f" ]; then
+    source "$f"
+    ZSH_AUTOSUGGEST_STRATEGY=(history)
+    break
+  fi
+done
 
-if [ -r /run/current-system/sw/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
-  source /run/current-system/sw/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-  ZSH_HIGHLIGHT_HIGHLIGHTERS=(main)
-fi
+for f in /run/current-system/sw/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+  /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  if [ -r "$f" ]; then
+    source "$f"
+    ZSH_HIGHLIGHT_HIGHLIGHTERS=(main)
+    break
+  fi
+done
+unset f
 
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
@@ -50,4 +63,4 @@ function secretspec() (
   command secretspec "$@"
 )
 
-pfetch
+(( $+commands[pfetch] )) && pfetch
