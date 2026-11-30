@@ -1,0 +1,93 @@
+// Keybinds kept in line with config/mango/.config/mango/binds.conf and
+// config/hyprland/.config/hypr/hyprland.conf. Tags 1-9 map to workspaces 1-9.
+binds {
+    // === Application launchers ===
+    Super+T { spawn "kitty"; }
+    Super+Return { spawn "kitty"; }
+
+    // === Window management ===
+    Super+Q { close-window; }
+    Super+F { fullscreen-window; }
+    Super+A { maximize-column; }
+    Super+Shift+Space { toggle-window-floating; }
+    Ctrl+Up { toggle-overview; }
+    Super+Shift+E { quit; }
+
+    // === Focus navigation ===
+    Super+Tab { focus-window-down-or-column-right; }
+    Super+Shift+Tab { focus-window-up-or-column-left; }
+    Super+Left { focus-column-left; }
+    Super+H { focus-column-left; }
+    Super+Right { focus-column-right; }
+    Super+L { focus-column-right; }
+    Super+Up { focus-window-up; }
+    Super+K { focus-window-up; }
+    Super+Down { focus-window-down; }
+    Super+J { focus-window-down; }
+
+    // === Window size ===
+    Super+Minus { set-column-width "-5%"; }
+    Super+Equal { set-column-width "+5%"; }
+
+    // === Window movement ===
+    Super+Shift+Left { move-column-left; }
+    Super+Shift+H { move-column-left; }
+    Super+Shift+Right { move-column-right; }
+    Super+Shift+L { move-column-right; }
+    Super+Shift+Up { move-window-up; }
+    Super+Shift+K { move-window-up; }
+    Super+Shift+Down { move-window-down; }
+    Super+Shift+J { move-window-down; }
+
+    // === Monitor navigation ===
+    Super+Alt+Left { focus-monitor-left; }
+    Super+Alt+H { focus-monitor-left; }
+    Super+Alt+Right { focus-monitor-right; }
+    Super+Alt+L { focus-monitor-right; }
+    Super+Alt+Shift+Left { move-column-to-monitor-left; }
+    Super+Alt+Shift+H { move-column-to-monitor-left; }
+    Super+Alt+Shift+Right { move-column-to-monitor-right; }
+    Super+Alt+Shift+L { move-column-to-monitor-right; }
+
+    // === Layout ===
+    Super+R { switch-preset-column-width; }
+
+    // === Workspaces (1-9): focus ===
+    Super+1 { focus-workspace 1; }
+    Super+2 { focus-workspace 2; }
+    Super+3 { focus-workspace 3; }
+    Super+4 { focus-workspace 4; }
+    Super+5 { focus-workspace 5; }
+    Super+6 { focus-workspace 6; }
+    Super+7 { focus-workspace 7; }
+    Super+8 { focus-workspace 8; }
+    Super+9 { focus-workspace 9; }
+
+    // === Workspaces (1-9): move window ===
+    Super+Shift+1 { move-column-to-workspace 1; }
+    Super+Shift+2 { move-column-to-workspace 2; }
+    Super+Shift+3 { move-column-to-workspace 3; }
+    Super+Shift+4 { move-column-to-workspace 4; }
+    Super+Shift+5 { move-column-to-workspace 5; }
+    Super+Shift+6 { move-column-to-workspace 6; }
+    Super+Shift+7 { move-column-to-workspace 7; }
+    Super+Shift+8 { move-column-to-workspace 8; }
+    Super+Shift+9 { move-column-to-workspace 9; }
+
+    // === Custom ===
+    Alt+Shift+D { spawn "xhisper"; }
+
+    // === Noctalia ===
+    Super+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Super+S { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+    Super+Comma { spawn "noctalia" "msg" "settings-toggle"; }
+    Super+Ctrl+Q { spawn "noctalia" "msg" "session" "lock-and-suspend"; }
+    Super+Shift+S { spawn "noctalia" "msg" "screenshot-region"; }
+
+    // === Media keys ===
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
+    XF86AudioMute allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+}

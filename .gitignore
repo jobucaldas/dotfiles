@@ -1,5 +1,5 @@
-.config/
-.cache/
+/.config/
+/.cache/
 .env*
 *.pem
 *.p12
