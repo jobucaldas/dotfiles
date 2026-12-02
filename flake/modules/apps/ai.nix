@@ -40,13 +40,11 @@ lib.mkIf config.features.coding.enable {
     with pkgs.llm-agents;
     [
       # Harness
-      pi
       grok
       codex
       opencode
       claude-code
       copilot-cli
-      cursor-agent
       antigravity-cli
 
       # Tools
@@ -54,10 +52,7 @@ lib.mkIf config.features.coding.enable {
       rtk
 
       # Interfaces
-      chatgpt
-      grok-bot
       t3code-desktop
-      claude-desktop
       # OpenBot 0.53.0's desktop entry no longer includes --no-sandbox.
       # Keep the upstream packaging until its substitution is corrected.
       (inputs.openbot.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
@@ -69,7 +64,6 @@ lib.mkIf config.features.coding.enable {
             ]
             old.buildCommand;
       }))
-      pkgs.code-cursor
     ]
     ++ [
       pkgs.openmausbot
