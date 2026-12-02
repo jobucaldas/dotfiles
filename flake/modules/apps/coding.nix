@@ -52,7 +52,7 @@
       kube-linter
 
       ## Apps
-      vscode
+      zed-editor
 
       ## Languages
       go
