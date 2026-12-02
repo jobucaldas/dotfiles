@@ -207,9 +207,7 @@ vault_timeout = "never"
 [plugins]
 enabled = [
     "davemhammer/tailscale",
-    "prponkshe/mango-displays",
     "noctalia/bitwarden",
-    "ezequiel/mango_layouts",
     "felipeartur/ai-usagebar"
 ]
 
@@ -251,18 +249,11 @@ fill_mode = "fit"
 interactive = false
 show_when_idle = true
 
-[widget.bar]
-type = "prponkshe/mango-displays:bar"
-
 [widget.bar_2]
 type = "felipeartur/ai-usagebar:bar"
 
 [widget.battery]
 font_weight = 300
-
-[widget.btn]
-enable_scroll = false
-type = "ezequiel/mango_layouts:btn"
 
 [widget.clock]
 anchor = true
