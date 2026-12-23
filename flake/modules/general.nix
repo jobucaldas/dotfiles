@@ -17,6 +17,7 @@
     ./apps/github.nix
     ./apps/coding.nix
     ./apps/gaming.nix
+    ./apps/waydroid.nix
   ];
 
   # Feature Flags
